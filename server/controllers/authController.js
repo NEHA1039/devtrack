@@ -34,3 +34,6 @@ exports.login = asyncHandler(async (req, res) => {
 
   res.json({ token: signToken(user._id), user: userResponse(user) });
 });
+exports.getMe = asyncHandler(async (req, res) => {
+  res.json({ user: userResponse(req.user) });
+});
